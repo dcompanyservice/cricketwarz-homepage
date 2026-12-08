@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Cricketwarz - Your friend invited you</title>
+  <meta name="description" content="Your friend invited you to Cricketwarz, a cricket battle game. Install it and you both get 50 gems after your first match.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cricketwarz">
+  <meta property="og:title" content="Join me in Cricketwarz!">
+  <meta property="og:description" content="Read the bowler. Hit the SIX. Install with my invite and we both get 50 gems.">
+  <meta property="og:image" content="https://cricketwarz.com/images/icon.png">
+  <meta name="theme-color" content="#1d2330">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <style>
+    body{margin:0;background:#1d2330;color:#f3f1e4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+    main{max-width:420px;margin:0 auto;padding:48px 20px}
+    img{width:120px;height:120px;border-radius:26px}
+    h1{font-size:26px;margin:18px 0 6px}
+    p{opacity:.85;margin:6px 0}
+    .code{display:inline-block;margin:18px 0 8px;padding:12px 20px;border-radius:14px;background:#2b3345;font-size:30px;font-weight:800;letter-spacing:4px;color:#e0a020}
+    button,a.btn{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:14px;border:0;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none}
+    button{background:#2b3345;color:#f3f1e4}
+    a.btn{background:#d9393f;color:#fff}
+    small{opacity:.6}
+  </style>
+</head>
+<body>
+<main>
+  <img src="/images/icon.png" alt="Cricketwarz">
+  <h1 id="t">Your friend invited you!</h1>
+  <p id="d">Install Cricketwarz. After your first match you both get 50 gems.</p>
+  <div class="code" id="code"></div>
+  <p><small id="h">Friend code</small></p>
+  <button id="copy">Copy code</button>
+  <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.dcompany.cricketwarz">Get the game</a>
+  <p><small id="m">If the code is not picked up automatically, enter it in Settings &gt; Invite friends.</small></p>
+</main>
+<script>
+// 친구 초대 링크(2026-12-08 게임 공통 통일안) — cricketwarz.com/i/?c=코드
+//   클릭을 서버에 알림(api /invite/click, IP 는 서버가 그날 소금 해시로만 48시간) → 1초 뒤 iPhone/iPad = App Store, 그 밖 = Play(referrer 에 코드 — 안드로이드는 이걸로 자동 연결)
+//   iOS 는 첫 실행 때 같은 IP 클릭이 한 코드뿐이면 게임이 "이 친구 초대로 왔나요?"를 물음. 안 되면 화면의 코드를 직접 입력. 클립보드는 사용자가 [코드 복사]를 누를 때만 씀
+(function () {
+  var c = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var T = {
+    hi: ["आपके दोस्त ने आपको बुलाया है!", "Cricketwarz इंस्टॉल करें। पहले मैच के बाद आप दोनों को 50 जेम मिलेंगे।", "दोस्त का कोड", "कोड कॉपी करें", "गेम पाएं", "अगर कोड अपने-आप नहीं जुड़ा, तो Settings > Invite friends में डालें।"],
+    bn: ["আপনার বন্ধু আপনাকে আমন্ত্রণ জানিয়েছে!", "Cricketwarz ইনস্টল করুন। প্রথম ম্যাচের পর দুজনেই 50 জেম পাবেন।", "বন্ধুর কোড", "কোড কপি করুন", "গেমটি নিন", "কোড নিজে থেকে না বসলে Settings > Invite friends-এ লিখুন।"],
+    ur: ["آپ کے دوست نے آپ کو بلایا ہے!", "Cricketwarz انسٹال کریں۔ پہلے میچ کے بعد دونوں کو 50 جیمز ملیں گے۔", "دوست کا کوڈ", "کوڈ کاپی کریں", "گیم حاصل کریں", "اگر کوڈ خود نہ لگے تو Settings > Invite friends میں لکھیں۔"],
+    ta: ["உங்கள் நண்பர் உங்களை அழைத்துள்ளார்!", "Cricketwarz-ஐ நிறுவுங்கள். முதல் போட்டிக்குப் பிறகு இருவருக்கும் 50 ஜெம்ஸ்.", "நண்பரின் குறியீடு", "குறியீட்டை நகலெடு", "கேமைப் பெறுங்கள்", "குறியீடு தானாகச் சேரவில்லை என்றால் Settings > Invite friends-இல் உள்ளிடுங்கள்."],
+    te: ["మీ స్నేహితుడు మిమ్మల్ని ఆహ్వానించారు!", "Cricketwarz ఇన్‌స్టాల్ చేయండి. మొదటి మ్యాచ్ తర్వాత ఇద్దరికీ 50 జెమ్స్.", "స్నేహితుడి కోడ్", "కోడ్ కాపీ చేయండి", "గేమ్ పొందండి", "కోడ్ ఆటోమేటిక్‌గా చేరకపోతే Settings > Invite friends లో నమోదు చేయండి."]
+  }[lang];
+  if (T) {
+    ["t", "d", "h", "copy", "go", "m"].forEach(function (id, i) { document.getElementById(id).textContent = T[i]; });
+    document.documentElement.lang = lang;
+    if (lang === "ur") document.documentElement.dir = "rtl";
+  }
+  var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var store = ios ? "https://apps.apple.com/app/id6832353761"
+    : "https://play.google.com/store/apps/details?id=com.dcompany.cricketwarz&referrer=" + encodeURIComponent("utm_source=invite&utm_content=" + c);
+  document.getElementById("go").href = store;
+  if (c.length !== 6) { document.getElementById("code").style.display = "none"; document.getElementById("copy").style.display = "none"; return; }
+  document.getElementById("code").textContent = c;
+  document.getElementById("copy").onclick = function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { b.textContent = "OK"; }, function () {});
+  };
+  var body = JSON.stringify({ code: c, lang: lang });
+  try { if (!(navigator.sendBeacon && navigator.sendBeacon("https://api.cricketwarz.com/invite/click", body))) throw 0; }
+  catch (e) { fetch("https://api.cricketwarz.com/invite/click", { method: "POST", body: body, mode: "no-cors", keepalive: true }).catch(function () {}); }
+  setTimeout(function () { location.href = store; }, 1000);
+})();
+</script>
+</body>
+</html>
